@@ -19,9 +19,9 @@ function ProfileStep {
 }
 function SetupTools {
     $d=Join-Path $HOME ".codex"
-    $cli=Get-Command codex.exe -ErrorAction Ignore
+    $cli=(Get-Command codex.exe -ErrorAction Ignore).Source
     if(!$cli){
-        $cli=Get-ChildItem "$env:LOCALAPPDATA\OpenAI\Codex\bin\*\codex.exe" -ErrorAction Ignore | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        $cli=Get-ChildItem "$env:LOCALAPPDATA\OpenAI\Codex\bin\*\codex.exe" -ErrorAction Ignore | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
     }
     foreach($row in (Get-Content "$root\manifests\plugins-pinned.json" -Raw | ConvertFrom-Json)){
         $name=$row.name
@@ -29,9 +29,9 @@ function SetupTools {
         if(Test-Path "$cache\$($row.version)"){Note "Found $name $($row.version)"; continue}
         if(Test-Path $cache){Note "REVIEW version conflict $name"; continue}
         if(!$cli){Note "Launch Codex, then rerun for $name";continue}
-        & $cli.Path plugin marketplace add $row.source --ref $row.commit
+        & $cli plugin marketplace add $row.source --ref $row.commit
         if($LASTEXITCODE){Note "Review marketplace $name";continue}
-        & $cli.Path plugin add "$name@$name"
+        & $cli plugin add "$name@$name"
         if($LASTEXITCODE){Note "Review plugin $name"}
     }
     foreach($pair in @(@("context-tools","@upstash/context7-mcp","4.9.9"),@("tools\npm","task-master-ai","0.43.1"))){
