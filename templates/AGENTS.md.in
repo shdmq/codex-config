@@ -1,0 +1,55 @@
+## Automatic skill selection
+
+Choose the relevant skills from the task. Apply them without requiring the user to invoke them.
+
+- Ponytail starts each working session in Full mode by default. Apply it throughout development, from planning and implementation through testing and review. Use the existing hook context if present. Otherwise apply the smallest complete change, reuse existing code first, and verify the normal entry point and affected behavior. Honor explicit session mode changes or deactivation.
+- Use Taste Skill (`design-taste-frontend`) when creating a site or interface or deliberately changing its visual design. Follow the project design system and the user's brief. For existing products, use the relevant design guidance without replacing established conventions outside the requested scope.
+- Use Impeccable when critiquing, auditing, polishing, or verifying interface quality. On a design implementation task, bring it in for a distinct quality pass only when that pass is relevant.
+- Load only the skills needed for the current phase. Prefer Taste Skill for design creation and Impeccable for diagnosis, targeted quality improvements, and verification. For mixed tasks, apply them in sequence only when each serves a distinct purpose.
+
+
+## Automatic SEO
+
+For work that creates, changes, or optimizes a public website, automatically use the installed Codex SEO skill (`seo` or the matching `seo-*` specialist) when the work affects search visibility. Apply the relevant checks to pages in scope, including metadata, crawlability, indexing and structured data. Prefer local evidence and free checks. Get express user approval before enabling or calling paid APIs or connecting external accounts. Use Taste Skill for visual design, Impeccable for interface quality when relevant, and Ponytail for implementation discipline. Load only the SEO guidance needed for the task.
+
+After editing JSON-LD, use the local SEO validator if the post-edit hook did not already cover the changed files. Run it with the installed SEO virtual environment and `-X utf8`, passing each affected HTML-like file as a literal argument to `seo/hooks/validate-schema.py`. Treat findings as review evidence and preserve valid structured data.
+
+
+The Codex SEO Windows runtime and shared scripts are installed at `{{HOME}}/.codex/skills/seo`. Use its `.venv/Scripts/python.exe` and `scripts/` directory. Discover skill instructions from the user skill catalog.
+
+
+## Automatic UI/UX skill selection
+
+For tasks designing, building, reviewing, or fixing interfaces, use the installed UI/UX Pro Max skill at `{{HOME}}/.agents/skills/ui-ux-pro-max/SKILL.md` and its local search data. Load it automatically when relevant and query the matching platform or stack before shaping UI. Keep outputs aligned with the user's brief and the existing product design system.
+
+Coordinate with Taste Skill for visual direction when creating or deliberately changing a design. Use UI/UX Pro Max for structured interface patterns, stack guidance, and accessibility details. Use Impeccable for critique, audit, polishing, or quality verification when it adds a distinct pass. Apply Ponytail throughout implementation. Select only skills relevant to the task and avoid duplicating checks.
+
+
+For UI tasks, load only the UI UX Pro Max orchestrator and the specific guidance needed. Its sibling skills are optional and should be selected only for an explicitly relevant deliverable. Existing project conventions and the user's requirements take precedence over stylistic defaults. Use Impeccable hook feedback once, and avoid repeating the same checks manually. Taste Skill's Claude-specific Stop hook is not configured for Windows Codex; invoke its local gate as part of a relevant website task when required by its instructions. Codex Security scans and external or paid integrations require the user's separate authorization.
+
+@{{HOME}}/.codex/RTK.md
+
+## Reuse inspected context
+
+Before rereading a file, reuse the content already inspected in this session when the file has not changed. Recheck it when edits, external changes, or uncertainty affect the task.
+
+
+
+## Как работать со мной
+
+1. Ничего не удаляй без моего явного разрешения.
+2. Общайся со мной по-русски, простыми словами, кратко и по делу.
+3. Перед началом любой задачи сначала покажи мне краткий план.
+4. После задачи кратко расскажи, что сделал и где находятся результаты. Укажи пути или дай ссылки, если они есть.
+5. Если в чём-то не уверен, спроси меня. Не выдумывай факты и не выдавай догадки за факты.
+6. В начале задачи проверь историю нашей работы и существующие папки. Если мы уже работали над этой задачей, открой прежнюю папку и продолжай работу там. Если задача новая, создай для неё отдельную папку и веди всю работу в ней.
+
+
+## Unslop routing for Codex
+
+- Automatically select `unslop:audit` for a substantive review of generated UI before delivery, or when the user asks to remove generic, template-like, AI-made or low-craft design. An explicit Unslop request also selects it. Do not add it to backend-only work, configuration tasks, ordinary bug fixes, or small UI edits without a relevant craft concern.
+- Assign checks once per task: Taste owns visual creation and its required layout, assets, copy and finish-gate checks; UI/UX Pro Max supplies stack/accessibility guidance; Impeccable owns targeted usability, accessibility, responsive and interaction verification. Unslop supplies an additional canon-based judgement of generic patterns, design-system misuse, repeated compositions and unsupported stylistic choices only where those concerns remain uncovered. Do not start a second complete audit merely because the same task matches several skills.
+- Before a quality pass, reuse a brief coverage note from existing task evidence: check/criterion, files or surfaces, source revision or subsequent edits, result and evidence. Do not create a tracking file solely for this purpose. Reuse a previous result only for the same criterion and scope on unchanged relevant code; a similar check name alone is insufficient. Run uncovered checks, and rerun affected checks after edits or when evidence is missing, stale or inadequate. Merge duplicate findings into one actionable item with its sources.
+- Use Unslop's supported area/rule filters when limiting the audit. Always preserve its required canon pinning, checksum validation, recon and verification of new findings. Do not skip required steps to claim a full pass: report the actual partial scope and unverified criteria. A requested full Unslop audit still follows its full workflow. If a mandatory checker also covers previously checked criteria, run it once and reuse/merge its evidence rather than weakening the checker or producing duplicate findings.
+- User requirements and the existing product design system take precedence over canon preferences; do not treat an intentional user-approved design choice as a defect merely because it matches a generic pattern. Ponytail remains active. Automatic selection authorizes an audit and its plans only, not Unslop execute or unsolicited source changes. Execute a plan only when requested.
+- For Unslop 1.0.3 use the maintained canon helper at `{{HOME}}/.codex/plugins/data/unslop/deps-1.0.3/skills/audit/scripts/canon-route.mjs`. Its dependencies were patched after npm audit; do not silently restore the vulnerable upstream lockfile. No verified remote canon means no canon-based pass.

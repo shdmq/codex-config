@@ -1,0 +1,5 @@
+[
+ {"name":"ponytail","source":"DietrichGebert/ponytail","commit":"c01848810e995f356b91dfcf5d1d24fa8c5dda67","version":"5.4.0"},
+ {"name":"context-mode","source":"mksglu/context-mode","commit":"3569aa297b9d09cebb5c5597d2105301771a5017","version":"2.2.21"},
+ {"name":"unslop","source":"0design/unslop-skill","commit":"12a35cc5f003ec08dcb6dd828ed0d059904902cd","version":"1.0.3"}
+]
