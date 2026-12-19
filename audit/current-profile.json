@@ -198,5 +198,20 @@
     "Codex CLI and managed plugin builds are device/runtime supplied and cannot be pinned for exact binary reproduction by this repo.",
     "Current config requests the elevated Windows sandbox and defines a work permission profile with network disabled. Restore these only after reviewing the target device."
   ],
-  "snapshotVerification": "Read current files and versions on the active Windows host. Historical inventory dated 2026-12-17 is superseded by this audit."
+  "snapshotVerification": "Read current files and versions on the active Windows host. Historical inventory dated 2026-12-17 is superseded by this audit.",
+  "otherCommands": [
+    {
+      "name": "CodeRabbit CLI",
+      "version": "0.9.9",
+      "status": "executable on PATH"
+    },
+    {
+      "name": "Claude Code Router",
+      "status": "ccr command found; version not verified"
+    },
+    {
+      "name": "Task Master",
+      "status": "not found on PATH; MCP server not configured"
+    }
+  ]
 }
