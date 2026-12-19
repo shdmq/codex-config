@@ -11,7 +11,7 @@ Get-Content $report
 if (!$Install) { Write-Host "Comparison only. Review the report before running again with -Install."; return }
 $backup = Join-Path $env:LOCALAPPDATA ("CodexBackups\profile-" + (Get-Date -Format yyyyMMdd-HHmmssfff))
 New-Item -ItemType Directory -Path $backup | Out-Null
-foreach ($name in "AGENTS.md", "RTK.md", "config.toml") {
+foreach ($name in "AGENTS.md", "RTK.md", "ABOUT_ME.md", "config.toml") {
     $target = Join-Path $homeCodex $name
     if (Test-Path -LiteralPath $target) {
         Copy-Item -LiteralPath $target -Destination $backup
@@ -27,10 +27,12 @@ if (!$cli) {
         Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
 }
 if ($cli) {
-    $marketplaces = @(& $cli plugin marketplace list --json 2>$null | ConvertFrom-Json)
-    if ($LASTEXITCODE) { $marketplaces = @() }
+    $marketplaceData = & $cli plugin marketplace list --json 2>$null | ConvertFrom-Json
+    $marketplaces = @($marketplaceData)
+    if ($marketplaceData.marketplaces) { $marketplaces = @($marketplaceData.marketplaces) }
+    $marketplaceNames = @($marketplaces | ForEach-Object { if ($_.name) { $_.name } })
     foreach ($marketplace in @(@{ name="ponytail"; source="https://github.com/DietrichGebert/ponytail.git" }, @{ name="context-mode"; source="https://github.com/mksglu/context-mode.git" }, @{ name="unslop"; source="https://github.com/0design/unslop-skill.git" })) {
-        if ($marketplaces.name -notcontains $marketplace.name) {
+        if ($marketplaceNames -notcontains $marketplace.name) {
             & $cli plugin marketplace add $marketplace.source
             if ($LASTEXITCODE) { throw "Marketplace setup failed: $($marketplace.name)" }
         }
@@ -39,7 +41,8 @@ if ($cli) {
 foreach ($plugin in $profile.plugins | Where-Object { $_.enabled -and $_.name -in @("ponytail@ponytail", "context-mode@context-mode", "unslop@unslop") }) {
     $parts = $plugin.name -split "@", 2
     $cache = Join-Path $homeCodex "plugins\cache\$($parts[1])\$($parts[0])\$($plugin.version)"
-    if (Test-Path $cache) { continue }
+    $enabled = & python -B -c "import pathlib,tomllib,sys; p=pathlib.Path.home()/'.codex/config.toml'; c=tomllib.loads(p.read_text('utf-8-sig')) if p.exists() else {}; print(str(c.get('plugins',{}).get(sys.argv[1],{}).get('enabled',False)).lower())" $plugin.name
+    if ($enabled -eq "true") { continue }
     if (!$cli) { Write-Warning "Open Codex and rerun to install $($plugin.name)"; continue }
     & $cli plugin add $plugin.name
     if ($LASTEXITCODE) { throw "Plugin install failed: $($plugin.name)" }
@@ -50,7 +53,7 @@ foreach ($skill in $skills.verified) {
     npx.cmd --yes skills add $skill.source --skill $skill.skill --agent codex --global --yes
     if ($LASTEXITCODE) { throw "Skill install failed: $($skill.name)" }
 }
-Write-Host "config.toml, hooks, permissions, trust, and unverified local skills were preserved. AGENTS.md and RTK.md were backed up, then updated."
+Write-Host "Hooks, permissions, trust, and unverified local skills were preserved. Common instructions and four config settings were backed up, then updated."
 Write-Host "Backup: $backup"
 Write-Host ("Compare again with: python -B `"{0}`"" -f "$PSScriptRoot\compare-profile.py")
 
