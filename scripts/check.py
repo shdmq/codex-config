@@ -9,7 +9,7 @@ manifests/bundle.json manifests/plugins.json manifests/skills.json manifests/plu
 manifests/skill-sources.json
 scripts/bootstrap.ps1 scripts/audit.ps1 scripts/sync.ps1 scripts/profile.py scripts/test_profile.py scripts/check.py
 scripts/compare-profile.py scripts/restore-profile.ps1 scripts/apply-portable-config.py
-templates/AGENTS.md templates/RTK.md templates/config.portable.toml
+templates/AGENTS.md templates/ABOUT_ME.md templates/RTK.md templates/config.portable.toml
 templates/AGENTS.md.in templates/project/AGENTS.md templates/project/README.md templates/project/STATUS.md templates/project/.gitignore
 """.split())
 pattern=re.compile(r'(?i)[a-z]:[\\/]+users[\\/]|[a-z]:[\\/]+chatgpt[\\/]|/home/[\w.-]+/|/Users/[\w.-]+/|gh[pousr]_[\w-]{25,}|github_pat_[\w-]{30,}|\bsk-[\w-]{32,}|\bAKIA[A-Z0-9]{16}\b|-----BEGIN [\w ]*PRIVATE KEY|https?://[^/\s:]+:[^/\s@]+@|(?:api_key|password|access_token|secret|token)\s*[:=]\s*["\x27]?[A-Za-z0-9_+-]{14,}')
