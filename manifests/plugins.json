@@ -1,352 +1,122 @@
 {
-  "context-mode@context-mode": {
-    "cache": [
-      "2.2.20",
-      "2.2.21"
-    ],
-    "enabled": true,
-    "skills": [
-      "ctx-doctor",
-      "ctx-stats",
-      "ctx-upgrade"
-    ]
-  },
-  "browser@openai-bundled": {
-    "cache": [
-      "26.1212.32238"
-    ],
-    "enabled": true,
-    "skills": []
-  },
-  "chrome@openai-bundled": {
-    "cache": [
-      "26.1212.32238"
-    ],
-    "enabled": false,
-    "skills": [
-      "control-chrome"
-    ]
-  },
-  "codex-app-tools@openai-bundled": {
-    "cache": [
-      "26.1212.21740",
-      "26.1212.32238"
-    ],
-    "enabled": true,
-    "skills": []
-  },
-  "computer-use@openai-bundled": {
-    "cache": [
-      "26.1212.32238"
-    ],
-    "enabled": true,
-    "skills": [
-      "computer-use"
-    ]
-  },
-  "unified-computer-use@openai-bundled": {
-    "cache": [
-      "26.1212.32238"
-    ],
-    "enabled": true,
-    "skills": []
-  },
-  "visualize@openai-bundled": {
-    "cache": [
-      "1.0.132"
-    ],
-    "enabled": true,
-    "skills": [
-      "visualize"
-    ]
-  },
-  "ads-manager@openai-curated-remote": {
-    "cache": [
-      "0.1.45"
-    ],
-    "enabled": null,
-    "skills": [
-      "ads-manager-account-admin",
-      "ads-manager-actionable-review",
-      "ads-manager-ad-creation",
-      "ads-manager-business-agent-setup",
-      "ads-manager-delivery-recovery",
-      "ads-manager-entity-management",
-      "ads-manager-feed-setup",
-      "ads-manager-help",
-      "ads-manager-insights",
-      "ads-manager-onboarding",
-      "ads-manager-review",
-      "ads-manager-setup",
-      "ads-manager-start-agent",
-      "ads-manager-starter-campaign",
-      "draft-business-agent"
-    ]
-  },
-  "app-6943b73823548191a9f9216c6790c453@openai-curated-remote": {
-    "cache": [
-      "2.0.3"
-    ],
-    "enabled": null,
-    "skills": [
-      "filter-queries",
-      "plan-my-day",
-      "productivity-review",
-      "templates"
-    ]
-  },
-  "build-web-apps@openai-curated-remote": {
-    "cache": [
-      "0.1.2"
-    ],
-    "enabled": null,
-    "skills": [
-      "frontend-app-builder",
-      "frontend-testing-debugging",
-      "react-best-practices",
-      "shadcn-best-practices",
-      "stripe-best-practices",
-      "supabase-best-practices"
-    ]
-  },
-  "cloud-environment@openai-curated-remote": {
-    "cache": [
-      "0.2.12"
-    ],
-    "enabled": null,
-    "skills": [
-      "cloud-desktop",
-      "runtime"
-    ]
-  },
-  "coderabbit@openai-curated-remote": {
-    "cache": [
-      "1.1.4"
-    ],
-    "enabled": null,
-    "skills": [
-      "coderabbit-review"
-    ]
-  },
-  "codex-security@openai-curated-remote": {
-    "cache": [
-      "0.1.34"
-    ],
-    "enabled": null,
-    "skills": [
-      "assess-patch-risk",
-      "attack-path-analysis",
-      "check-skills",
-      "cloud-findings",
-      "deep-security-scan",
-      "define-security-policy",
-      "finding-discovery",
-      "fix-finding",
-      "propose-security-hardening",
-      "publish-findings",
-      "resolve-dependency-alert",
-      "security-diff-scan",
-      "security-scan",
-      "threat-model",
-      "threat-model-visualize",
-      "track-findings",
-      "triage-finding",
-      "validation",
-      "verify-fix",
-      "vulnerability-writeup"
-    ]
-  },
-  "github@openai-curated-remote": {
-    "cache": [
-      "0.1.13-77c10e110b37"
-    ],
-    "enabled": null,
-    "skills": []
-  },
-  "gmail@openai-curated-remote": {
-    "cache": [
-      "0.1.10"
-    ],
-    "enabled": null,
-    "skills": []
-  },
-  "google-drive@openai-curated-remote": {
-    "cache": [
-      "0.1.32"
-    ],
-    "enabled": null,
-    "skills": [
-      "google-docs",
-      "google-drive",
-      "google-drive-comments",
-      "google-sheets",
-      "google-slides"
-    ]
-  },
-  "icloud-calendar@openai-curated-remote": {
-    "cache": [
-      "1.0.3"
-    ],
-    "enabled": null,
-    "skills": []
-  },
-  "openai-templates@openai-curated-remote": {
-    "cache": [
-      "0.1.1"
-    ],
-    "enabled": null,
-    "skills": [
-      "artifact-template-analytics-dashboard",
-      "artifact-template-business-review",
-      "artifact-template-design-report",
-      "artifact-template-experiment-analysis",
-      "artifact-template-financial-budget",
-      "artifact-template-investment-committee-memo",
-      "artifact-template-legal-memorandum",
-      "artifact-template-market-trends-report",
-      "artifact-template-minimal-letterhead",
-      "artifact-template-operating-calendar",
-      "artifact-template-operating-review",
-      "artifact-template-project-kickoff",
-      "artifact-template-project-tracker",
-      "artifact-template-sales-pipeline",
-      "artifact-template-simple-dark-mode",
-      "artifact-template-simple-light-mode",
-      "artifact-template-strategy-memorandum",
-      "artifact-template-system-design",
-      "artifact-template-team-alignment",
-      "artifact-template-three-statement-forecast"
-    ]
-  },
-  "pages@openai-curated-remote": {
-    "cache": [
-      "0.1.47"
-    ],
-    "enabled": null,
-    "skills": [
-      "maintain-space",
-      "manage-schedules",
-      "organize-space",
-      "page-comments",
-      "write-page"
-    ]
-  },
-  "plugin-management@openai-curated-remote": {
-    "cache": [
-      "0.1.2-proactive.1"
-    ],
-    "enabled": null,
-    "skills": [
-      "plugin-management"
-    ]
-  },
-  "sites@openai-curated-remote": {
-    "cache": [
-      "1.1.7"
-    ],
-    "enabled": null,
-    "skills": [
-      "sites",
-      "sites-remix"
-    ]
-  },
-  "video-tool@openai-curated-remote": {
-    "cache": [
-      "0.3.6"
-    ],
-    "enabled": null,
-    "skills": [
-      "video-understanding"
-    ]
-  },
-  "visualize@openai-curated-remote": {
-    "cache": [
-      "1.1.0"
-    ],
-    "enabled": null,
-    "skills": [
-      "visualize"
-    ]
-  },
-  "work-pets@openai-curated-remote": {
-    "cache": [
-      "0.1.6"
-    ],
-    "enabled": null,
-    "skills": [
-      "create-pet",
-      "pets",
-      "update-pet"
-    ]
-  },
   "documents@openai-primary-runtime": {
     "cache": [
       "26.1123.11515"
     ],
     "enabled": true,
-    "skills": [
-      "documents"
-    ]
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
   },
   "pdf@openai-primary-runtime": {
     "cache": [
       "26.1123.11515"
     ],
     "enabled": true,
-    "skills": [
-      "pdf"
-    ]
-  },
-  "presentations@openai-primary-runtime": {
-    "cache": [
-      "26.1123.11515"
-    ],
-    "enabled": true,
-    "skills": [
-      "presentations"
-    ]
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
   },
   "spreadsheets@openai-primary-runtime": {
     "cache": [
       "26.1123.11515"
     ],
     "enabled": true,
-    "skills": [
-      "excel-live-control",
-      "spreadsheets"
-    ]
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
+  },
+  "presentations@openai-primary-runtime": {
+    "cache": [
+      "26.1123.11515"
+    ],
+    "enabled": false,
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
   },
   "template-creator@openai-primary-runtime": {
     "cache": [
       "26.1123.11515"
     ],
+    "enabled": false,
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
+  },
+  "codex-app-tools@openai-bundled": {
+    "cache": [
+      "26.1215.41732"
+    ],
     "enabled": true,
-    "skills": [
-      "template-creator"
-    ]
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
+  },
+  "browser@openai-bundled": {
+    "cache": [
+      "26.1215.41732"
+    ],
+    "enabled": true,
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
+  },
+  "unified-computer-use@openai-bundled": {
+    "cache": [
+      "26.1215.41732"
+    ],
+    "enabled": true,
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
+  },
+  "visualize@openai-bundled": {
+    "cache": [
+      "1.1.0"
+    ],
+    "enabled": true,
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
+  },
+  "computer-use@openai-bundled": {
+    "cache": [
+      "26.1215.41732"
+    ],
+    "enabled": true,
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
+  },
+  "chrome@openai-bundled": {
+    "cache": [
+      "26.1215.41732"
+    ],
+    "enabled": false,
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
   },
   "ponytail@ponytail": {
     "cache": [
       "5.4.0"
     ],
     "enabled": true,
-    "skills": [
-      "ponytail",
-      "ponytail-audit",
-      "ponytail-debt",
-      "ponytail-gain",
-      "ponytail-help",
-      "ponytail-review",
-      "ponytail-task-to-pr"
-    ]
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
+  },
+  "context-mode@context-mode": {
+    "cache": [
+      "2.2.22"
+    ],
+    "enabled": true,
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
   },
   "unslop@unslop": {
     "cache": [
       "1.0.3"
     ],
     "enabled": true,
-    "skills": [
-      "audit"
-    ]
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
+  },
+  "plan@openai-bundled": {
+    "cache": [
+      "0.45.2"
+    ],
+    "enabled": true,
+    "skills": [],
+    "source": "current sanitized config.toml and installed plugin cache"
   }
 }
