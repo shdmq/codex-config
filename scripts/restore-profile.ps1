@@ -50,7 +50,7 @@ foreach ($plugin in $profile.plugins | Where-Object { $_.enabled -and $_.name -i
 $skills = Get-Content "$root\manifests\skill-sources.json" -Raw | ConvertFrom-Json
 foreach ($skill in $skills.verified) {
     if (Test-Path "$HOME\.agents\skills\$($skill.name)\SKILL.md") { continue }
-    npx.cmd --yes skills add $skill.source --skill $skill.skill --agent codex --global --yes
+    npx.cmd --yes skills add $skill.source --skill $skill.skill --agent codex --global --copy --yes
     if ($LASTEXITCODE) { throw "Skill install failed: $($skill.name)" }
 }
 Write-Host "Hooks, permissions, trust, and unverified local skills were preserved. Common instructions and four config settings were backed up, then updated."

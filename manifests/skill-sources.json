@@ -9,8 +9,67 @@
       "name": "find-skills",
       "source": "vercel-labs/skills@6b41c00e66d6dae00ee80af147b7b75390435e6a",
       "skill": "find-skills"
+    },
+    {
+      "name": "archify",
+      "source": "tt-a1i/archify@1330e73a2bb94e3255491f2e0320873558ba6289",
+      "skill": "archify",
+      "sourcePath": "archify/SKILL.md",
+      "version": "3.4.0",
+      "installedFrom": "https://archify.si",
+      "artifactDigest": "sha256:556c969cc9fbf10e7a3197d1ce0591f9f627af3d2eb3a426b8f10b06e48b7ff3",
+      "license": "See upstream LICENSE and notices"
+    },
+    {
+      "name": "archify-pr",
+      "source": "tt-a1i/archify@1330e73a2bb94e3255491f2e0320873558ba6289",
+      "skill": "archify-pr",
+      "sourcePath": "archify-pr/SKILL.md",
+      "version": "3.4.0",
+      "installedFrom": "https://archify.si",
+      "artifactDigest": "sha256:ed54abcadd593165c95973a05f84c6a6eab048fd8e50d53221be36aed1c50686",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "domain-modeling",
+      "source": "mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "skill": "domain-modeling",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
+      "version": "1.3.2",
+      "license": "MIT"
+    },
+    {
+      "name": "grill-me",
+      "source": "mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "skill": "grill-me",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "version": "1.3.2",
+      "license": "MIT"
+    },
+    {
+      "name": "grill-with-docs",
+      "source": "mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "skill": "grill-with-docs",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "version": "1.3.2",
+      "license": "MIT"
+    },
+    {
+      "name": "grilling",
+      "source": "mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "skill": "grilling",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "version": "1.3.2",
+      "license": "MIT"
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "source": "mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "skill": "setup-matt-pocock-skills",
+      "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "version": "1.3.2",
+      "license": "MIT"
     }
   ],
-  "otherInstalledSkills": "See ../audit/current-profile.json. Their source and license were not verified, so automated installation is intentionally disabled."
+  "otherInstalledSkills": "Other user skills are listed in audit/current-profile.json. Their sources and license terms are not verified; automated installation remains disabled for them."
 }
-

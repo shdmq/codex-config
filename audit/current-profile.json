@@ -137,16 +137,22 @@
     "trustState": "device-local and excluded"
   },
   "localSkills": {
-    "userDirectories": 39,
+    "userDirectories": 46,
     "systemDirectories": 7,
     "directories": [
+      "archify",
+      "archify-pr",
       "autopilot",
       "banner-design",
       "brand",
       "design",
       "design-system",
       "design-taste-frontend",
+      "domain-modeling",
       "find-skills",
+      "grill-me",
+      "grill-with-docs",
+      "grilling",
       "impeccable",
       "seo",
       "seo-audit",
@@ -175,10 +181,57 @@
       "seo-sxo",
       "seo-technical",
       "seo-visual",
+      "setup-matt-pocock-skills",
       "slides",
       "superpowers",
       "ui-styling",
       "ui-ux-pro-max"
+    ],
+    "addedInCurrentSnapshot": [
+      {
+        "name": "archify",
+        "source": "tt-a1i/archify@1330e73a2bb94e3255491f2e0320873558ba6289",
+        "installedFrom": "https://archify.si",
+        "version": "3.4.0",
+        "artifactDigest": "sha256:556c969cc9fbf10e7a3197d1ce0591f9f627af3d2eb3a426b8f10b06e48b7ff3"
+      },
+      {
+        "name": "archify-pr",
+        "source": "tt-a1i/archify@1330e73a2bb94e3255491f2e0320873558ba6289",
+        "installedFrom": "https://archify.si",
+        "version": "3.4.0",
+        "artifactDigest": "sha256:ed54abcadd593165c95973a05f84c6a6eab048fd8e50d53221be36aed1c50686"
+      },
+      {
+        "name": "domain-modeling",
+        "source": "mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "version": "1.3.2",
+        "license": "MIT"
+      },
+      {
+        "name": "grill-me",
+        "source": "mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "version": "1.3.2",
+        "license": "MIT"
+      },
+      {
+        "name": "grill-with-docs",
+        "source": "mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "version": "1.3.2",
+        "license": "MIT"
+      },
+      {
+        "name": "grilling",
+        "source": "mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "version": "1.3.2",
+        "license": "MIT"
+      },
+      {
+        "name": "setup-matt-pocock-skills",
+        "source": "mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "version": "1.3.2",
+        "license": "MIT"
+      }
     ]
   },
   "excluded": [
@@ -193,12 +246,13 @@
     "credentials and secret environment values"
   ],
   "knownGaps": [
-    "Installed user skill sources are tracked in ~/.agents/.skill-lock.json; only two entries are source-pinned.",
+    "Nine user skill entries now have source pins in manifests/skill-sources.json; other installed user skills remain name-only, with automatic installation disabled.",
     "The private skills-windows.zip referenced by the previous repository snapshot is local-only and stale relative to this audit. It was not uploaded.",
     "Codex CLI and managed plugin builds are device/runtime supplied and cannot be pinned for exact binary reproduction by this repo.",
-    "Current config requests the elevated Windows sandbox and defines a work permission profile with network disabled. Restore these only after reviewing the target device."
+    "Current config requests the elevated Windows sandbox and defines a work permission profile with network disabled. Restore these only after reviewing the target device.",
+    "The Context Mode plugin cache at 2.2.22 is enabled, but the configured MCP server points to the absent 2.2.21 cache path; MCP server startup remains unverified."
   ],
-  "snapshotVerification": "Read current files and versions on the active Windows host. Historical inventory dated 2026-12-17 is superseded by this audit.",
+  "snapshotVerification": "Rechecked the active Windows host profile and tool versions on 2026-12-19. Seven newly installed user skills are recorded with pinned sources; Archify doctor passed. Context Mode MCP path discrepancy is recorded for separate review.",
   "otherCommands": [
     {
       "name": "CodeRabbit CLI",

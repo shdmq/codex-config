@@ -3,7 +3,7 @@ from pathlib import Path
 import json,re,subprocess
 root=Path(__file__).resolve().parents[1]
 allowed=set("""
-.gitignore README.md STATUS.md AGENTS.md docs/workflow.md docs/inventory.md docs/profile-reconciliation.md
+.gitignore README.md STATUS.md AGENTS.md docs/workflow.md docs/inventory.md docs/profile-reconciliation.md docs/current-profile.md
 audit/current-profile.json
 manifests/bundle.json manifests/plugins.json manifests/skills.json manifests/plugins-pinned.json
 manifests/skill-sources.json

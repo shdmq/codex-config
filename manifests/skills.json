@@ -1,12 +1,18 @@
 {
   "local": [
+    "archify",
+    "archify-pr",
     "autopilot",
     "banner-design",
     "brand",
     "design",
     "design-system",
     "design-taste-frontend",
+    "domain-modeling",
     "find-skills",
+    "grill-me",
+    "grill-with-docs",
+    "grilling",
     "impeccable",
     "seo",
     "seo-audit",
@@ -35,6 +41,7 @@
     "seo-sxo",
     "seo-technical",
     "seo-visual",
+    "setup-matt-pocock-skills",
     "slides",
     "superpowers",
     "ui-styling",
@@ -49,6 +56,6 @@
     "skill-creator",
     "skill-installer"
   ],
-  "sourceTracking": "~/.agents/.skill-lock.json contains only two source-pinned entries. No skill source code was uploaded.",
-  "verifiedOn": "current Windows host; see audit/current-profile.json"
+  "sourceTracking": "~/.agents/.skill-lock.json records 9 source-pinned user skill entries; their restore sources are in manifests/skill-sources.json. Third-party skill source files are not copied into this repository.",
+  "verifiedOn": "2026-12-19; active Windows host; see audit/current-profile.json"
 }
