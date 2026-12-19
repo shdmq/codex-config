@@ -1,0 +1,10 @@
+# Reviewed portable defaults. Merge these keys into config.toml. Do not replace
+# the full file. Plugin caches, MCP commands, sandbox, hooks, and approvals are
+# device-specific and are configured locally by the restore script or Codex.
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+approval_policy = "on-request"
+
+[features]
+memories = true
+

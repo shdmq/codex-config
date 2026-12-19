@@ -1,0 +1,16 @@
+{
+  "verified": [
+    {
+      "name": "caveman",
+      "source": "JuliusBrussee/caveman@c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "skill": "caveman"
+    },
+    {
+      "name": "find-skills",
+      "source": "vercel-labs/skills@6b41c00e66d6dae00ee80af147b7b75390435e6a",
+      "skill": "find-skills"
+    }
+  ],
+  "otherInstalledSkills": "See ../audit/current-profile.json. Their source and license were not verified, so automated installation is intentionally disabled."
+}
+

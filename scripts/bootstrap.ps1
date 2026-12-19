@@ -29,7 +29,9 @@ function SetupTools {
         if(Test-Path "$cache\$($row.version)"){Note "Found $name $($row.version)"; continue}
         if(Test-Path $cache){Note "REVIEW version conflict $name"; continue}
         if(!$cli){Note "Launch Codex, then rerun for $name";continue}
-        & $cli plugin marketplace add $row.source --ref $row.commit
+        $marketplaceArgs=@("plugin","marketplace","add",$row.source)
+        if($row.commit){$marketplaceArgs+=@("--ref",$row.commit)}
+        & $cli @marketplaceArgs
         if($LASTEXITCODE){Note "Review marketplace $name";continue}
         & $cli plugin add "$name@$name"
         if($LASTEXITCODE){Note "Review plugin $name"}

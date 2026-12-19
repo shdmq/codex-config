@@ -11,6 +11,9 @@
 !/scripts/*.ps1
 !/scripts/*.py
 !/templates/
+!/templates/AGENTS.md
+!/templates/RTK.md
+!/templates/config.portable.toml
 !/templates/AGENTS.md.in
 !/templates/project/
 !/templates/project/.gitignore
