@@ -11,13 +11,16 @@ Get-Content $report
 if (!$Install) { Write-Host "Comparison only. Review the report before running again with -Install."; return }
 $backup = Join-Path $env:LOCALAPPDATA ("CodexBackups\profile-" + (Get-Date -Format yyyyMMdd-HHmmssfff))
 New-Item -ItemType Directory -Path $backup | Out-Null
-foreach ($name in "AGENTS.md", "RTK.md") {
+foreach ($name in "AGENTS.md", "RTK.md", "config.toml") {
     $target = Join-Path $homeCodex $name
     if (Test-Path -LiteralPath $target) {
         Copy-Item -LiteralPath $target -Destination $backup
     }
     Copy-Item -LiteralPath "$root\templates\$name" -Destination $target -Force
 }
+$configResult = & python -B "$PSScriptRoot\apply-portable-config.py" --apply
+if ($LASTEXITCODE) { throw "Portable configuration update failed" }
+$configResult | Tee-Object -FilePath $report -Append | Write-Output
 $cli = (Get-Command codex.exe -ErrorAction Ignore).Source
 if (!$cli) {
     $cli = Get-ChildItem "$env:LOCALAPPDATA\OpenAI\Codex\bin\*\codex.exe" -ErrorAction Ignore |
