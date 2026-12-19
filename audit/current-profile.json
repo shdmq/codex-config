@@ -1,0 +1,202 @@
+{
+  "snapshotScope": "sanitized local Codex configuration and installed components; secret values and machine-specific paths excluded",
+  "tools": {
+    "git": "2.56.1.windows.2",
+    "githubCli": "2.106.1",
+    "node": "26.15.0",
+    "npm": "11.21.3",
+    "python": "3.12.14",
+    "powershell": "7.6.9",
+    "codexCli": "0.179.0-alpha.5.1",
+    "rtk": "1.3.0"
+  },
+  "model": {
+    "id": "gpt-6-luna",
+    "reasoning": "low"
+  },
+  "runtime": {
+    "approvalPolicy": "on-request",
+    "defaultPermissionProfile": "work",
+    "workNetworkAccess": false,
+    "windowsSandbox": "elevated",
+    "memories": true,
+    "remoteControlAwakeWhilePluggedIn": true
+  },
+  "mcpServers": [
+    {
+      "name": "node_repl",
+      "enabled": true,
+      "command": "node_repl.exe",
+      "startupTimeoutSeconds": 120
+    },
+    {
+      "name": "context7",
+      "enabled": true,
+      "command": "node.exe",
+      "entry": "index.js"
+    },
+    {
+      "name": "context-mode",
+      "enabled": true,
+      "command": "node.exe",
+      "entry": "server.mjs"
+    }
+  ],
+  "plugins": [
+    {
+      "name": "documents@openai-primary-runtime",
+      "enabled": true,
+      "version": "26.1123.11515"
+    },
+    {
+      "name": "pdf@openai-primary-runtime",
+      "enabled": true,
+      "version": "26.1123.11515"
+    },
+    {
+      "name": "spreadsheets@openai-primary-runtime",
+      "enabled": true,
+      "version": "26.1123.11515"
+    },
+    {
+      "name": "presentations@openai-primary-runtime",
+      "enabled": false,
+      "version": "26.1123.11515"
+    },
+    {
+      "name": "template-creator@openai-primary-runtime",
+      "enabled": false,
+      "version": "26.1123.11515"
+    },
+    {
+      "name": "codex-app-tools@openai-bundled",
+      "enabled": true,
+      "version": "26.1215.41732"
+    },
+    {
+      "name": "browser@openai-bundled",
+      "enabled": true,
+      "version": "26.1215.41732"
+    },
+    {
+      "name": "unified-computer-use@openai-bundled",
+      "enabled": true,
+      "version": "26.1215.41732"
+    },
+    {
+      "name": "visualize@openai-bundled",
+      "enabled": true,
+      "version": "1.1.0"
+    },
+    {
+      "name": "computer-use@openai-bundled",
+      "enabled": true,
+      "version": "26.1215.41732"
+    },
+    {
+      "name": "chrome@openai-bundled",
+      "enabled": false,
+      "version": "26.1215.41732"
+    },
+    {
+      "name": "ponytail@ponytail",
+      "enabled": true,
+      "version": "5.4.0"
+    },
+    {
+      "name": "context-mode@context-mode",
+      "enabled": true,
+      "version": "2.2.22"
+    },
+    {
+      "name": "unslop@unslop",
+      "enabled": true,
+      "version": "1.0.3"
+    },
+    {
+      "name": "plan@openai-bundled",
+      "enabled": true,
+      "version": "0.45.2"
+    }
+  ],
+  "marketplaces": {
+    "ponytail": "https://github.com/DietrichGebert/ponytail.git",
+    "context-mode": "https://github.com/mksglu/context-mode.git",
+    "unslop": "https://github.com/0design/unslop-skill.git",
+    "openai-primary-runtime": "managed by Codex",
+    "openai-bundled": "managed by Codex"
+  },
+  "customHooks": {
+    "hooksJson": {
+      "PreToolUse": 1
+    },
+    "pluginHooks": [
+      "Ponytail lifecycle hooks enabled",
+      "Context Mode lifecycle hooks enabled"
+    ],
+    "trustState": "device-local and excluded"
+  },
+  "localSkills": {
+    "userDirectories": 39,
+    "systemDirectories": 7,
+    "directories": [
+      "autopilot",
+      "banner-design",
+      "brand",
+      "design",
+      "design-system",
+      "design-taste-frontend",
+      "find-skills",
+      "impeccable",
+      "seo",
+      "seo-audit",
+      "seo-backlinks",
+      "seo-cluster",
+      "seo-competitor-pages",
+      "seo-content",
+      "seo-dataforseo",
+      "seo-drift",
+      "seo-ecommerce",
+      "seo-firecrawl",
+      "seo-flow",
+      "seo-geo",
+      "seo-google",
+      "seo-hreflang",
+      "seo-image-gen",
+      "seo-images",
+      "seo-local",
+      "seo-maps",
+      "seo-page",
+      "seo-performance",
+      "seo-plan",
+      "seo-programmatic",
+      "seo-schema",
+      "seo-sitemap",
+      "seo-sxo",
+      "seo-technical",
+      "seo-visual",
+      "slides",
+      "superpowers",
+      "ui-styling",
+      "ui-ux-pro-max"
+    ]
+  },
+  "excluded": [
+    "auth.json and tokens",
+    "cookies",
+    "session and history databases",
+    "SQLite state",
+    "machine-specific PATH and runtime paths",
+    "project trust and hook trust",
+    "sandbox approvals and local permissions",
+    "logs and device identifiers",
+    "credentials and secret environment values"
+  ],
+  "knownGaps": [
+    "Installed user skill sources are tracked in ~/.agents/.skill-lock.json; only two entries are source-pinned.",
+    "The private skills-windows.zip referenced by the previous repository snapshot is local-only and stale relative to this audit. It was not uploaded.",
+    "Codex CLI and managed plugin builds are device/runtime supplied and cannot be pinned for exact binary reproduction by this repo.",
+    "Current config requests the elevated Windows sandbox and defines a work permission profile with network disabled. Restore these only after reviewing the target device."
+  ],
+  "snapshotVerification": "Read current files and versions on the active Windows host. Historical inventory dated 2026-12-17 is superseded by this audit."
+}
