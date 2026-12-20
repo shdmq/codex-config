@@ -2,7 +2,7 @@
 # the full file. Plugin caches, MCP commands, sandbox, hooks, and approvals are
 # device-specific and are configured locally by the restore script or Codex.
 model = "gpt-6-luna"
-model_reasoning_effort = "low"
+model_reasoning_effort = "high"
 approval_policy = "on-request"
 
 [features]

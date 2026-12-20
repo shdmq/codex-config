@@ -1,8 +1,11 @@
-import argparse, os, pathlib, re, tomllib
+import argparse, json, os, pathlib, re, tempfile, tomllib
 
+root = pathlib.Path(__file__).resolve().parents[1]
+portable = tomllib.loads((root / "templates/config.portable.toml").read_text("utf8"))
+defaults = {key: json.dumps(portable[key], ensure_ascii=False) for key in ("model", "model_reasoning_effort", "approval_policy")}
+memory_value = str(portable.get("features", {}).get("memories", True)).lower()
 home = pathlib.Path.home()
 target = home / ".codex/config.toml"
-defaults = {"model": '"gpt-6-luna"', "model_reasoning_effort": '"low"', "approval_policy": '"on-request"'}
 parser = argparse.ArgumentParser()
 parser.add_argument("--apply", action="store_true")
 args = parser.parse_args()
@@ -24,22 +27,22 @@ for key, value in defaults.items():
         root.append(f"{key} = {value}\n")
 features = next((i for i, line in enumerate(rest) if re.match(r"\s*\[features\]\s*$", line.strip())), None)
 if features is None:
-    rest.extend(["\n", "[features]\n", "memories = true\n"])
+    rest.extend(["\n", "[features]\n", f"memories = {memory_value}\n"])
 else:
     end = next((i for i in range(features + 1, len(rest)) if re.match(r"\s*\[", rest[i])), len(rest))
     memory = re.compile(r"^\s*memories\s*=.*(?:\r?\n)?$")
     index = next((i for i in range(features + 1, end) if memory.match(rest[i])), None)
     if index is None:
-        rest.insert(end, "memories = true\n")
+        rest.insert(end, f"memories = {memory_value}\n")
     else:
-        rest[index] = "memories = true\n"
+        rest[index] = f"memories = {memory_value}\n"
 updated = "".join(root + rest)
 tomllib.loads(updated)
 print("Portable settings:", ", ".join([*defaults, "features.memories"]))
 if args.apply:
     target.parent.mkdir(parents=True, exist_ok=True)
-    temporary = target.with_name(target.name + ".restore-tmp")
-    with temporary.open("x", encoding="utf-8", newline="") as stream:
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", dir=target.parent, prefix=target.name + ".", delete=False) as stream:
+        temporary = pathlib.Path(stream.name)
         stream.write(updated)
     os.replace(temporary, target)
     print("Updated", target.name)

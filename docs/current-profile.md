@@ -16,7 +16,7 @@ This report supersedes the older baseline in inventory.md. It records the active
 
 ## Active Codex settings
 
-The configured model is `gpt-6-luna` with `low` reasoning. Approval policy is `on-request`. The `work` permission profile disables network access and Windows sandbox mode is `elevated`. Memories are enabled. Remote control is set to keep the computer awake while plugged in.
+The configured model is `gpt-6-luna` with `high` reasoning. Approval policy is `on-request`. The `work` permission profile disables network access and Windows sandbox mode is `elevated`. Memories are enabled. Remote control is set to keep the computer awake while plugged in.
 
 MCP servers enabled are node_repl, Context7, and Context Mode. Enabled plugins include Documents, PDF, Spreadsheets, Codex app tools, browser, unified computer use, visualization, computer use, Ponytail 5.4.0, Context Mode 2.2.22, Unslop 1.0.3, and Plan 0.45.2. Presentations, Template Creator, and Chrome are disabled.
 

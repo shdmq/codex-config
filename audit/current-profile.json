@@ -12,7 +12,7 @@
   },
   "model": {
     "id": "gpt-6-luna",
-    "reasoning": "low"
+    "reasoning": "high"
   },
   "runtime": {
     "approvalPolicy": "on-request",
@@ -252,7 +252,7 @@
     "Current config requests the elevated Windows sandbox and defines a work permission profile with network disabled. Restore these only after reviewing the target device.",
     "The Context Mode plugin cache at 2.2.22 is enabled, but the configured MCP server points to the absent 2.2.21 cache path; MCP server startup remains unverified."
   ],
-  "snapshotVerification": "Rechecked the active Windows host profile and tool versions on 2026-12-19. Seven newly installed user skills are recorded with pinned sources; Archify doctor passed. Context Mode MCP path discrepancy is recorded for separate review.",
+  "snapshotVerification": "Rechecked the active Windows host profile on 2026-12-19. The home config uses gpt-6-luna with high reasoning; seven newly installed user skills are recorded with pinned sources; Archify doctor passed. Context Mode MCP path discrepancy remains recorded for separate review.",
   "otherCommands": [
     {
       "name": "CodeRabbit CLI",

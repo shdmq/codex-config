@@ -11,12 +11,16 @@ Get-Content $report
 if (!$Install) { Write-Host "Comparison only. Review the report before running again with -Install."; return }
 $backup = Join-Path $env:LOCALAPPDATA ("CodexBackups\profile-" + (Get-Date -Format yyyyMMdd-HHmmssfff))
 New-Item -ItemType Directory -Path $backup | Out-Null
-foreach ($name in "AGENTS.md", "RTK.md", "ABOUT_ME.md", "config.toml") {
+foreach ($name in "AGENTS.md", "RTK.md", "ABOUT_ME.md") {
     $target = Join-Path $homeCodex $name
     if (Test-Path -LiteralPath $target) {
         Copy-Item -LiteralPath $target -Destination $backup
     }
     Copy-Item -LiteralPath "$root\templates\$name" -Destination $target -Force
+}
+$configPath = Join-Path $homeCodex "config.toml"
+if (Test-Path -LiteralPath $configPath) {
+    Copy-Item -LiteralPath $configPath -Destination $backup
 }
 $configResult = & python -B "$PSScriptRoot\apply-portable-config.py" --apply
 if ($LASTEXITCODE) { throw "Portable configuration update failed" }
